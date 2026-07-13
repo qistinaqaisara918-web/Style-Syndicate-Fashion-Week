@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Syndicate Fashion Week - About</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #dbdbdb; /* Warna latar belakang kelabu estetik */
+            color: #000;
+        }
+
+        /* Top Header (Konsisten dengan semua page) */
+        .top-header {
+            background-color: #bfae9e;
+            padding: 12px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #b35454;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .logo-text h1 {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigasi Utama (Bersambung Penuh) */
+        .main-nav {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .main-nav a.active {
+            border-bottom: 2px solid #000;
+            padding-bottom: 2px;
+        }
+
+        /* Seksyen Kandungan About */
+        .about-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+
+        /* 1. KEMASKINI BAHAGIAN INI DI DALAM STYLE about.html ANDA */
+        .about-wrapper {
+            background-color: transparent; /* Buat transparent supaya latar kelabu nampak */
+            display: flex;
+            align-items: stretch;
+            gap: 25px; /* Memberi jarak antara gambar dan teks supaya gambar ke tengah sikit */
+            box-shadow: none;
+        }
+
+        /* 2. KEMASKINI BAHAGIAN INI */
+        .about-image {
+            flex: 1;
+            min-width: 400px;
+            max-height: 580px; /* Hadkan tinggi supaya seimbang */
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center; /* Paksa logo bulat duduk betul-betul di tengah gambar */
+            border-radius: 24px; /* Buat bucu bulat bulat penuh macam design asal! */
+            display: block;
+        }
+
+        /* 3. KEMASKINI BAHAGIAN INI */
+        .about-content {
+            flex: 1.2;
+            padding: 45px;
+            background-color: #fffdf0; /* Warna cream lembut */
+            border-radius: 24px; /* Buat bucu kotak teks pun bulat supaya sedondon */
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .about-content h2 {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            line-height: 1.2;
+            border-bottom: 2px solid #bfae9e;
+            padding-bottom: 10px;
+        }
+
+        .about-content p {
+            font-size: 14px;
+            line-height: 1.7;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        /* Info Tambahan (Visi & Misi) */
+        .about-meta {
+            margin-top: 15px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        .meta-box h3 {
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            color: #b35454;
+        }
+
+        .meta-box p {
+            font-size: 12px;
+            line-height: 1.5;
+            color: #555;
+            margin-bottom: 0;
+        }
+
+        /* Responsif Skrin Telefon */
+        @media (max-width: 768px) {
+            .main-nav ul { gap: 25px; }
+            .about-wrapper { flex-direction: column; }
+            .about-image { min-width: 100%; height: 300px; }
+            .about-content { padding: 30px; }
+            .about-meta { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="logo-container">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">
+                <h1>STYLE SYNDICATE</h1>
+                <p>FASHION WEEK</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="schedule.html">SCHEDULE</a></li>
+            <li><a href="about.html" class="active">ABOUT</a></li>
+            <li><a href="sponsors.html">SPONSORS</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="about-container">
+            <div class="about-wrapper">
+                
+                <div class="about-image">
+                    <img src="Banner3.png" alt="Style Syndicate Editorial">
+                </div>
+                
+                <div class="about-content">
+                    <h2>About Style Syndicate</h2>
+                    
+                    <p>
+                        Style Syndicate Fashion week is renowned for its design diversity and innovation, and this year is no exception. Expect to see stunning contemporary designs that push the boundaries of fashion, alongside bold deconstructed pieces that challenge traditional norms. Streetwear gets a sophisticated makeover with hybrid designs that blend comfort with high fashion, reflecting the dynamic spirit of urban culture.
+                    </p>
+                    
+                    <p>
+                       From unique Customizable Pieces to Ready-to-Wear collections, each designer brings their unique vision to the runway, ensuring there’s something for everyone. Whether you’re a fan of minimalist elegance, vibrant prints, or edgy silhouettes,Style Syndicate Fashion Week offers unparalleled networking opportunities. Mingle with industry insiders, influential fashion bloggers, and celebrities in exclusive engagement lounges and after-parties. This is your chance to connect with the movers and shakers of the fashion world, gain insights from top designers, and discover the latest trends firsthand.
+                    </p>
+
+                    <p>
+                       Stay ahead of the curve with the latest fashion tips and trends straight from the experts. Learn how to incorporate runway looks into your everyday wardrobe, and discover the must-have pieces for the upcoming season.Style Syndicate Fashion Week is not just a visual feast; it’s an educational experience that empowers you to elevate your personal style.
+                    </p>
+
+                    
+                    </div>
+                </div>
+
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

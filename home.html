@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Syndicate Fashion Week</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #f5f5f5;
+            color: #000;
+        }
+
+        /* Top Header */
+        .top-header {
+            background-color: #bfae9e;
+            padding: 12px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #b35454;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .logo-text h1 {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigasi Utama */
+        .main-nav {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .main-nav a.active {
+            border-bottom: 2px solid #000;
+            padding-bottom: 2px;
+        }
+
+        /* Hero Banner */
+        .hero-section {
+            background-color: #fff;
+            padding-bottom: 15px;
+        }
+
+        .hero-banner {
+            position: relative;
+            max-width: 650px;
+            margin: 20px auto;
+        }
+
+        .hero-banner img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .hero-text {
+            position: absolute;
+            top: 50%;
+            right: 40px;
+            transform: translateY(-50%);
+            text-align: right;
+            color: #fff;
+        }
+
+        .hero-text h2 {
+            font-size: 22px;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .hero-text .year {
+            font-size: 48px;
+            font-family: 'Times New Roman', Times, serif;
+            margin: 5px 0;
+            font-weight: normal;
+        }
+
+        .hero-text p {
+            font-size: 13px;
+            letter-spacing: 1px;
+        }
+
+        /* Butang Navigasi Galeri */
+        .gallery-nav {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            max-width: 600px;
+            margin: 15px auto 0 auto;
+        }
+
+        .gallery-btn {
+            background-color: #dbdbdb;
+            border: none;
+            padding: 6px 14px;
+            font-size: 12px;
+            font-weight: bold;
+            color: #000;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .gallery-btn:hover, .gallery-btn.active {
+            background-color: #adadad;
+        }
+
+        /* Kontainer Dinamik */
+        .dynamic-content {
+            background-color: #dbdbdb;
+            padding: 30px 0;
+            min-height: 400px;
+        }
+
+        /* Model Search */
+        .model-search-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .model-search-wrapper {
+            background-color: #bfae9e;
+            padding: 35px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .model-search-box {
+            position: relative;
+            max-width: 650px;
+            width: 100%;
+        }
+
+        .model-search-box img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .model-search-text {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 30px;
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .model-search-text h3 {
+            font-size: 18px;
+            line-height: 1.2;
+            margin-bottom: 15px;
+        }
+
+        .model-search-text h2 {
+            font-size: 36px;
+            line-height: 1.1;
+            font-weight: bold;
+        }
+
+        .date {
+            position: absolute;
+            bottom: 25px;
+            left: 30px;
+            font-size: 12px;
+        }
+
+        .casting-info {
+            position: absolute;
+            top: 30px;
+            right: 30px;
+            text-align: right;
+            font-size: 12px;
+            line-height: 1.4;
+        }
+
+        .year-large {
+            position: absolute;
+            bottom: 80px;
+            right: 50px;
+            font-size: 70px;
+            color: #f7d692;
+            font-weight: bold;
+        }
+
+        /* Galeri */
+        .gallery-section {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 22px;
+            font-weight: bold;
+            margin-bottom: 25px;
+            text-transform: uppercase;
+        }
+
+        .grid-container {
+            display: grid;
+            gap: 15px;
+        }
+
+        .grid-4 { grid-template-columns: repeat(4, 1fr); }
+        .grid-3 { grid-template-columns: repeat(3, 1fr); }
+        .grid-2 { grid-template-columns: repeat(2, 1fr); }
+
+        .grid-item {
+            text-align: center;
+        }
+
+        .grid-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+        }
+
+        .grid-4 .grid-item img { aspect-ratio: 3/4; margin-bottom: 6px; }
+        .grid-3 .grid-item img { aspect-ratio: 16/10; }
+        .grid-2 .grid-item img { aspect-ratio: 16/10; }
+
+        .grid-item p {
+            font-size: 11px;
+            font-weight: bold;
+            color: #000;
+            margin-top: 5px;
+        }
+
+        @media (max-width: 768px) {
+            .main-nav ul { gap: 20px; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: repeat(2, 1fr); }
+            .grid-2 { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-header">
+        <div class="logo-container">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">
+                <h1>STYLE SYNDICATE</h1>
+                <p>FASHION WEEK</p>
+            </div>
+        </div>
+    </header>
+
+    <nav class="main-nav">
+        <ul>
+            <li><a href="home.html" id="home-nav-btn" class="active">HOME</a></li>
+            <li><a href="schedule.html">SCHEDULE</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="sponsors.html">SPONSORS</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-banner">
+                <img src="Banner1.png" alt="Style Syndicate Fashion Week 2026">
+                <div class="hero-text">
+                    <h2>STYLE SYNDICATE<br>FASHION WEEK</h2>
+                    <h2 class="year">2026</h2>
+                    <p>10 AUG-12 AUG</p>
+                </div>
+            </div>
+
+            <div class="gallery-nav">
+                <button class="gallery-btn" data-target="designer">DESIGNER 2025</button>
+                <button class="gallery-btn" data-target="backstage">BACKSTAGE 2025</button>
+                <button class="gallery-btn" data-target="frontrow">FRONT ROW 2025</button>
+                <button class="gallery-btn" data-target="sponsors">SPONSORS BOOTH 2025</button>
+                <button class="gallery-btn" data-target="tent">TENT 2025</button>
+                <button class="gallery-btn" data-target="showspace">SHOWSPACE 2025</button>
+            </div>
+        </section>
+
+        <div class="dynamic-content">
+            
+            <section id="model-search-banner" class="model-search-container">
+                <div class="model-search-wrapper">
+                    <div class="model-search-box">
+                        <img src="Banner2.png" alt="Model Search">
+                        <div class="model-search-text">
+                            <h3>STYLE SYNDICATE<br>FASHION WEEK</h3>
+                            <h2>MODEL<br>SEARCH</h2>
+                            <span class="date">20 MAY 2026, 10 AM</span>
+                            <div class="casting-info">
+                                <p>18-30 YEARS OLD</p>
+                                <p>OPEN CASTING</p>
+                            </div>
+                            <h1 class="year-large">2026</h1>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section id="designer" class="gallery-section" style="display: none;">
+                <h2 class="section-title">DESIGNER 2025</h2>
+                <div class="grid-container grid-4">
+                    <div class="grid-item"><img src="Akudesign.webp" alt="Akudesign"><p>AKUDESIGN</p></div>
+                    <div class="grid-item"><img src="Atelierfitton.webp" alt="Atelier Fitton"><p>ATELIER FITTON</p></div>
+                    <div class="grid-item"><img src="HattaDolmat.webp" alt="Hatta Dolmat"><p>HATTA DOLMAT</p></div>
+                    <div class="grid-item"><img src="Behati.webp" alt="Behati"><p>BEHATI</p></div>
+                    <div class="grid-item"><img src="FairuzDamdan.webp" alt="Fairuz Damdan"><p>FAIRUZ DAMDAN</p></div>
+                     <div class="grid-item"><img src="WhatToWear.webp" alt="Whattowear"><p>WHAT TO WEAR</p></div>
+                    <div class="grid-item"><img src="Variante.webp" alt="Variante"><p>VARIANTE</p></div>
+                    <div class="grid-item"><img src="Ashley@Kapas.webp" alt="Ashley@Kapas"><p>ASHLEY@KAPAS</p></div>
+                    <div class="grid-item"><img src="WaterThePlant.webp" alt="Water The Plant"><p>WATER THE PLANT</p></div>
+                    <div class="grid-item"><img src="ZachrinJaafars.webp" alt="Zachrin Jaafars"><p>ZACHRIN JAAFARS</p></div>
+                    <div class="grid-item"><img src="Maglifestyle.webp" alt="Maglifestyle"><p>MAGLIFESTYLE</p></div>
+                    <div class="grid-item"><img src="Neonate.webp" alt="Neonate"><p>NEONATE</p></div>
+                    <div class="grid-item"><img src="Zaimizulkafli.webp" alt="Zaimzulkafli"><p>ZAIMZULKAFLI</p></div>
+                    <div class="grid-item"><img src="SofiaIman.webp" alt="SofiaIman"><p>SOFIAIMAN</p></div>
+                    <div class="grid-item"><img src="KitWoo.webp" alt="Kit woo"><p>KITWOO</p></div>
+                    <div class="grid-item"><img src="Tangoo.webp" alt="Tangoo"><p>TANGOO</p></div>
+                    <div class="grid-item"><img src="LorealParis.webp" alt="Loreal Paris"><p>LOREAL PARIS</p></div>
+                    <div class="grid-item"><img src="Fiziwoo.webp" alt="Fiziwoo"><p>FIZIWOO</p></div>
+                    <div class="grid-item"><img src="EzzatiAmira.webp" alt="Ezzati Amira"><p>EZZATI AMIRA</p></div>
+                    <div class="grid-item"><img src="Khatreena.webp" alt="Khatreena"><p>KHATREENA</p></div>
+                    <div class="grid-item"><img src="Mimpikita.webp" alt="Mimpikita"><p>MIMPIKITA</p></div>
+                    
+                    
+                </div>
+            </section>
+
+            <section id="backstage" class="gallery-section" style="display: none;">
+                <h2 class="section-title">BACKSTAGE 2025</h2>
+                <div class="grid-container grid-3">
+                    <div class="grid-item"><img src="Bs1.png"></div>
+                    <div class="grid-item"><img src="Bs2.png"></div>
+                    <div class="grid-item"><img src="Bs3.png"></div>
+                    <div class="grid-item"><img src="Bs4.png"></div>
+                    <div class="grid-item"><img src="Bs5.png"></div>
+                    <div class="grid-item"><img src="Bs6.png"></div>
+                    <div class="grid-item"><img src="Bs7.png"></div>
+                    <div class="grid-item"><img src="Bs8.png"></div>
+                    <div class="grid-item"><img src="Bs9.png"></div>
+                    <div class="grid-item"><img src="Bs10.png"></div>
+                    <div class="grid-item"><img src="Bs11.png"></div>
+                    <div class="grid-item"><img src="Bs12.png"></div>
+                </div>
+            </section>
+
+            <section id="frontrow" class="gallery-section" style="display: none;">
+                <h2 class="section-title">FRONT ROW 2025</h2>
+                <div class="grid-container grid-3">
+                    <div class="grid-item"><img src="Fr1.png"></div>
+                    <div class="grid-item"><img src="Fr2.png"></div>
+                    <div class="grid-item"><img src="Fr3.png"></div>
+                    <div class="grid-item"><img src="Fr4.png"></div>
+                    <div class="grid-item"><img src="Fr5.png"></div>
+                    <div class="grid-item"><img src="Fr6.png"></div>
+                    <div class="grid-item"><img src="Fr7.png"></div>
+                    <div class="grid-item"><img src="Fr8.png"></div>
+                    <div class="grid-item"><img src="Fr9.png"></div>
+                    <div class="grid-item"><img src="Fr10.png"></div>
+                    <div class="grid-item"><img src="Fr11.png"></div>
+
+
+
+                </div>
+            </section>
+
+            <section id="sponsors" class="gallery-section" style="display: none;">
+                <h2 class="section-title">SPONSORS BOOTH 2025</h2>
+                <div class="grid-container grid-3">
+                    <div class="grid-item"><img src="Sb1.png"></div>
+                    <div class="grid-item"><img src="Sb2.png"></div>
+                    <div class="grid-item"><img src="Sb3.png"></div>
+                    <div class="grid-item"><img src="Sb4.png"></div>
+                    <div class="grid-item"><img src="Sb5.png"></div>
+                    <div class="grid-item"><img src="Sb6.png"></div>
+                    <div class="grid-item"><img src="Sb7.png"></div>
+                    <div class="grid-item"><img src="Sb8.png"></div>
+                    <div class="grid-item"><img src="Sb9.png"></div>
+                    <div class="grid-item"><img src="Sb10.png"></div>
+                    <div class="grid-item"><img src="Sb11.png"></div>
+                    <div class="grid-item"><img src="Sb12.png"></div>
+                </div>
+            </section>
+
+            <section id="tent" class="gallery-section" style="display: none;">
+                <h2 class="section-title">TENT 2025</h2>
+                <div class="grid-container grid-2">
+                    <div class="grid-item"><img src="T1.png"></div>
+                    <div class="grid-item"><img src="T2.png"></div>
+                    <div class="grid-item"><img src="T3.png"></div>
+                    <div class="grid-item"><img src="T4.png"></div>
+                </div>
+            </section>
+
+            <section id="showspace" class="gallery-section" style="display: none;">
+                <h2 class="section-title">SHOWSPACE 2025</h2>
+                <div class="grid-container grid-2">
+                    <div class="grid-item"><img src="Sh1.png"></div>
+                    <div class="grid-item"><img src="Sh2.png"></div>
+                    <div class="grid-item"><img src="Sh3.png"></div>
+                    <div class="grid-item"><img src="Sh4.png"></div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const galleryBtns = document.querySelectorAll('.gallery-btn');
+            const modelSearchBanner = document.getElementById('model-search-banner');
+            const sections = document.querySelectorAll('.gallery-section');
+            const homeNavBtn = document.getElementById('home-nav-btn');
+
+            galleryBtns.forEach(btn => {
+                btn.addEventListener('click', (e) => {
+                    galleryBtns.forEach(b => b.classList.remove('active'));
+                    e.target.classList.add('active');
+
+                    const targetId = e.target.getAttribute('data-target');
+
+                    if (modelSearchBanner) modelSearchBanner.style.display = 'none';
+                    sections.forEach(sec => sec.style.display = 'none');
+
+                    const targetSection = document.getElementById(targetId);
+                    if (targetSection) {
+                        targetSection.style.display = 'block';
+                    }
+                });
+            });
+
+            if (homeNavBtn) {
+                homeNavBtn.addEventListener('click', (e) => {
+                    // Jika pengguna klik HOME, kita reset paparan secara dinamik tanpa reload penuh
+                    sections.forEach(sec => sec.style.display = 'none');
+                    if (modelSearchBanner) modelSearchBanner.style.display = 'block';
+                    galleryBtns.forEach(b => b.classList.remove('active'));
+                });
+            }
+        });
+    </script>
+</body>
+</html>

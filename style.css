@@ -1,0 +1,336 @@
+/* PALET WARNA & FORMAT ASAS */
+:root {
+    --primary-beige: #c5b4a6;
+    --bg-light-gray: #e5e5e5;
+    --text-dark: #1a1a1a;
+    --btn-gray: #d9d9d9;
+    --card-bg-dark: #121212;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-light-gray);
+    color: var(--text-dark);
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* HEADER STYLE */
+.main-header {
+    background-color: var(--primary-beige);
+    padding: 15px 0;
+    text-align: center;
+}
+
+.logo-container {
+    display: flex;
+    vertical-align: middle;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+}
+
+.logo-circle {
+    background-color: #a39284;
+    color: white;
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.logo-text h1 {
+    font-size: 18px;
+    letter-spacing: 2px;
+    color: white;
+}
+
+.logo-text p {
+    font-size: 11px;
+    letter-spacing: 1px;
+    color: white;
+}
+
+/* NAVBAR STYLE */
+.navbar {
+    background-color: white;
+    border-bottom: 1px solid #ccc;
+}
+
+.navbar ul {
+    display: flex;
+    justify-content: center;
+    list-style: none;
+}
+
+.navbar ul li a {
+    display: block;
+    padding: 15px 30px;
+    text-decoration: none;
+    color: black;
+    font-weight: bold;
+    font-size: 14px;
+    letter-spacing: 1px;
+    transition: background 0.3s;
+}
+
+.navbar ul li a:hover, .navbar ul li a.active {
+    background-color: #f0f0f0;
+}
+
+/* CONTENT BOX */
+.content-container {
+    flex: 1;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 15px;
+}
+
+.page-section {
+    display: none;
+}
+
+.page-section.active {
+    display: block;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ========================================================================= */
+/* BAHAGIAN GAMBAR - Sila beri perhatian kepada tukaran url() */
+/* ========================================================================= */
+
+/* HOME PAGE - HERO BANNER DENGAN IMEJ */
+.hero-banner {
+    /* Tukar fail 'hero_banner.jpg' kepada fail gambar anda */
+    background: #2a2a2a url('Banner1.webp') no-repeat center center;
+    background-size: cover;
+    height: 350px;
+    border-radius: 4px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-overlay {
+    letter-spacing: 2px;
+    background-color: rgba(0, 0, 0, 0.4); /* Tambah overlay gelap */
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.hero-overlay h2 {
+    font-size: 28px;
+    font-weight: 400;
+}
+
+.hero-overlay .year-large {
+    font-size: 64px;
+    font-weight: serif;
+    margin: 10px 0;
+}
+
+/* 6 SUB BUTTONS DENGAN THUMBNAIL DI SISI */
+.sub-buttons-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.sub-btn {
+    background-color: var(--btn-gray);
+    border: none;
+    padding: 12px 12px 12px 40px; /* Tambah padding kiri untuk thumbnail */
+    font-weight: bold;
+    font-size: 13px;
+    cursor: pointer;
+    text-align: left; /* Teks ke kiri */
+    border-radius: 2px;
+    transition: transform 0.2s, background-color 0.2s;
+    position: relative;
+    overflow: hidden;
+}
+
+.sub-btn::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
+    background-size: contain;
+    background-repeat: no-repeat;
+    opacity: 0.8;
+}
+
+/* Gambar untuk butang (Tukar kepada nama fail anda) */
+.sub-btn[data-sub="designer-2025"]::before { background-image: url('designer_icon.png'); }
+.sub-btn[data-sub="backstage-2025"]::before { background-image: url('backstage_icon.png'); }
+.sub-btn[data-sub="front-row-2025"]::before { background-image: url('frontrow_icon.png'); }
+.sub-btn[data-sub="sponsors-booth-2025"]::before { background-image: url('sponsors_icon.png'); }
+.sub-btn[data-sub="tent-2025"]::before { background-image: url('tent_icon.png'); }
+.sub-btn[data-sub="showspace-2025"]::before { background-image: url('showspace_icon.png'); }
+
+.sub-btn:hover {
+    background-color: #cccccc;
+    transform: translateY(-2px);
+}
+
+/* MODEL SEARCH CARD DENGAN KOLAJ MODEL */
+.model-search-card {
+    /* Tukar fail 'model_search_collage.jpg' kepada fail gambar anda */
+    background: var(--card-bg-dark) url('model_search_collage.jpg') no-repeat center center;
+    background-size: cover;
+    color: white;
+    padding: 40px;
+    border-radius: 4px;
+    margin-top: 30px;
+    position: relative;
+    overflow: hidden;
+}
+
+.card-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    z-index: 1; /* Pastikan teks di atas gambar */
+    background-color: rgba(0, 0, 0, 0.4); /* Overlay gelap untuk teks */
+    padding: 20px;
+    border-radius: 4px;
+}
+
+.card-left h3 {
+    font-size: 20px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    line-height: 1.4;
+}
+
+.glow-text {
+    font-size: 45px;
+    letter-spacing: 3px;
+    margin: 15px 0;
+}
+
+.card-date {
+    font-size: 13px;
+    color: #aaa;
+}
+
+.card-right {
+    text-align: right;
+}
+
+.badge {
+    border: 1px solid white;
+    padding: 8px 12px;
+    font-size: 12px;
+    display: inline-block;
+    letter-spacing: 1px;
+}
+
+.big-year {
+    font-size: 70px;
+    font-weight: bold;
+    color: #e5c158; /* Gold */
+    margin-top: 15px;
+}
+
+/* SUB SECTION DESIGNER 2025 - Imej dalam grid */
+.item-card {
+    text-align: center;
+    background: white;
+    padding: 10px;
+    border-radius: 4px;
+}
+
+.item-card-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    margin-bottom: 8px;
+}
+
+/* GALLERY LAYOUTS - Imej dalam grid */
+.gallery-img {
+    width: 100%;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 2px;
+}
+
+/* SCHEDULE CAROUSEL - Poster DENGAN LATAR BELAKANG */
+.poster-card {
+    /* Tukar fail 'schedule_poster_bg.jpg' kepada fail gambar anda */
+    background: #fbf9f4 url('schedule_poster_bg.jpg') no-repeat center center;
+    background-size: cover;
+    border: 1px solid #ddd;
+    width: 400px;
+    padding: 30px;
+    position: relative;
+    color: var(--text-dark);
+}
+
+.poster-header h3 {
+    font-size: 36px;
+    color: #d65a5a;
+    text-transform: lowercase;
+    margin-bottom: 20px;
+}
+
+/* Sembunyikan baki kod Schedule, About, Sponsors untuk ringkas... */
+/* Sila rujuk fail style.css sebelum ini untuk baki kod tersebut. */
+
+/* FOOTER WITH SOCIAL MEDIA LOGOS */
+.main-footer {
+    background-color: white;
+    padding: 25px 0;
+    text-align: center;
+    border-top: 1px solid #ddd;
+    margin-top: auto;
+}
+
+.social-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px; /* Jarak antara butang logo */
+}
+
+.social-icons .icon {
+    text-decoration: none;
+    color: #555; /* Warna asal ikon */
+    font-size: 24px; /* Saiz besar logo */
+    transition: color 0.3s ease, transform 0.2s ease;
+    display: inline-block;
+}
+
+.social-icons .icon:hover {
+    transform: scale(1.15); /* Logo membesar sikit */
+}
+
+.social-icons .icon.fb:hover { color: #1877F2; } /* Biru Facebook */
+.social-icons .icon.yt:hover { color: #FF0000; } /* Merah YouTube */
+.social-icons .icon.ig:hover { color: #E1306C; } /* Pink Instagram */
+.social-icons .icon.tw:hover { color: #000000; } /* Hitam X/Twitter */

@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Style Syndicate Fashion Week - Schedule</title>
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        body {
+            background-color: #dbdbdb; /* Warna latar abu-abu sepadan screenshot */
+            color: #000;
+            overflow-x: hidden;
+        }
+
+        /* Top Header (Konsisten dengan Homepage) */
+        .top-header {
+            background-color: #bfae9e;
+            padding: 12px 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background-color: #b35454;
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 16px;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        .logo-text h1 {
+            font-size: 15px;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #fff;
+            line-height: 1;
+        }
+
+        .logo-text p {
+            font-size: 9px;
+            color: #fff;
+            letter-spacing: 0.5px;
+        }
+
+        /* Navigasi Utama */
+        .main-nav {
+            background-color: #fff;
+            border-bottom: 1px solid #ddd;
+            padding: 12px 0;
+        }
+
+        .main-nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+        }
+
+        .main-nav a {
+            text-decoration: none;
+            color: #000;
+            font-weight: bold;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        .main-nav .active {
+            border-bottom: 2px solid #000;
+            padding-bottom: 2px;
+        }
+
+        /* Seksyen Jadual / Schedule */
+        .schedule-section {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+            position: relative;
+        }
+
+        /* Atas Slider: Tajuk & Kaunter */
+        .schedule-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 900px;
+            margin: 0 auto 20px auto;
+        }
+
+        .schedule-controls h2 {
+            font-size: 28px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .counter-box {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .mini-btn {
+            background-color: #bfae9e;
+            border: none;
+            width: 30px;
+            height: 30px;
+            cursor: pointer;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 16px;
+            font-weight: bold;
+            color: #000;
+            transition: background-color 0.2s;
+        }
+
+        .mini-btn:hover {
+            background-color: #ad9e8f;
+        }
+
+        /* Struktur Utama Carousel Slider */
+        .carousel-view {
+            position: relative;
+            width: 100%;
+            max-width: 1000px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Anak Panah Sisi Besar */
+        .side-arrow {
+            background: none;
+            border: none;
+            font-size: 45px;
+            cursor: pointer;
+            color: #000;
+            font-weight: bold;
+            padding: 0 20px;
+            z-index: 10;
+            user-select: none;
+            transition: transform 0.1s;
+        }
+        
+        .side-arrow:active {
+            transform: scale(0.9);
+        }
+
+        /* Bekas Tingkap Kad */
+        .carousel-window {
+            width: 100%;
+            overflow: hidden;
+            padding: 10px 0;
+        }
+
+        /* Landasan Pergerakan Kad */
+        .carousel-track {
+            display: flex;
+            transition: transform 0.4s ease-out;
+            /* Memberi jarak permulaan supaya posisi kad pertama seimbang */
+            transform: translateX(0); 
+        }
+
+        /* Gaya Kad Poster Jadual */
+        .schedule-card {
+            min-width: 420px; /* Lebar kad tetap supaya muat cantik */
+            margin: 0 15px;
+            background-color: #fffdf0; /* Warna cream mengikut design poster */
+            border: 12px solid #fffdf0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.15);
+            transition: transform 0.4s, opacity 0.4s;
+            opacity: 0.5; /* Kad tepi kabur sedikit */
+            transform: scale(0.9);
+        }
+
+        /* Kad Tengah Aktif */
+        .schedule-card.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .schedule-card img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+
+        /* Responsif untuk skrin telefon pintar */
+        @media (max-width: 768px) {
+            .main-nav ul { gap: 25px; }
+            .schedule-controls h2 { font-size: 20px; }
+            .counter-box { font-size: 16px; }
+            .schedule-card {
+                min-width: 280px;
+                margin: 0 8px;
+                border: 6px solid #fffdf0;
+            }
+            .side-arrow { font-size: 30px; padding: 0 5px; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Atas -->
+    <header class="top-header">
+        <div class="logo-container">
+            <div class="logo-icon">S</div>
+            <div class="logo-text">
+                <h1>STYLE SYNDICATE</h1>
+                <p>FASHION WEEK</p>
+            </div>
+        </div>
+    </header>
+
+    <!-- Menu Navigasi Utama -->
+    <nav class="main-nav">
+        <ul>
+            <li><a href="home.html">HOME</a></li>
+            <li><a href="schedule.html" class="active">SCHEDULE</a></li>
+            <li><a href="about.html">ABOUT</a></li>
+            <li><a href="sponsors.html">SPONSORS</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <section class="schedule-section">
+            
+            <!-- Bahagian Tajuk & Alat Kawalan Atas -->
+            <div class="schedule-controls">
+                <h2>Show Schedule 2026</h2>
+                <div class="counter-box">
+                    <button class="mini-btn" id="prev-btn-top">&lt;</button>
+                    <span id="page-counter">1/4</span>
+                    <button class="mini-btn" id="next-btn-top">&gt;</button>
+                </div>
+            </div>
+
+            <!-- Struktur Slider -->
+            <div class="carousel-view">
+                
+                <!-- Anak Panah Sisi Kiri -->
+                <button class="side-arrow" id="prev-btn-side">&lt;</button>
+                
+                <!-- Tingkap Paparan -->
+                <div class="carousel-window" id="carousel-window">
+                    <div class="carousel-track" id="carousel-track">
+                        
+                        <!-- Kad Poster 1 (Day 1) -->
+                        <div class="schedule-card active">
+                            <img src="Schedule1.png" alt="Schedule Day 1 (Monday)">
+                        </div>
+                        
+                        <!-- Kad Poster 2 (Day 2 - Tuesday) -->
+                        <div class="schedule-card">
+                            <img src="Schedule2.png" alt="Schedule Day 2 (Tuesday)">
+                        </div>
+                        
+                        <!-- Kad Poster 3 (Day 3 - Wednesday) -->
+                        <div class="schedule-card">
+                            <img src="Schedule3.png" alt="Schedule Day 3 (Wednesday)">
+                        </div>
+                        
+                    </div>
+                </div>
+                
+                <!-- Anak Panah Sisi Kanan -->
+                <button class="side-arrow" id="next-btn-side">&gt;</button>
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Logik Pergerakan Slider JAVASCRIPT -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const track = document.getElementById('carousel-track');
+            const windowContainer = document.getElementById('carousel-window');
+            const cards = document.querySelectorAll('.schedule-card');
+            const pageCounter = document.getElementById('page-counter');
+
+            // Ambil semua butang kawalan
+            const prevTop = document.getElementById('prev-btn-top');
+            const nextTop = document.getElementById('next-btn-top');
+            const prevSide = document.getElementById('prev-btn-side');
+            const nextSide = document.getElementById('next-btn-side');
+
+            let currentIndex = 0;
+            const totalSlides = cards.length;
+
+            function updateSlider() {
+                // Dapatkan lebar tingkap dan lebar kad semasa
+                const windowWidth = windowContainer.offsetWidth;
+                const cardWidth = cards[0].offsetWidth;
+                
+                // Ambil margin kad (15px kiri + 15px kanan = 30px seunit)
+                const cardMargin = window.innerWidth <= 768 ? 16 : 30; 
+                const fullCardWidth = cardWidth + cardMargin;
+
+                // Kira formula titik tengah dinamik
+                const centerOffset = (windowWidth / 2) - (cardWidth / 2) - (cardMargin / 2);
+                const finalPosition = -(currentIndex * fullCardWidth) + centerOffset;
+
+                // Gerakkan track landasan kad
+                track.style.transform = `translateX(${finalPosition}px)`;
+
+                // Kemas kini kelas aktif untuk efek fokus
+                cards.forEach((card, idx) => {
+                    if (idx === currentIndex) {
+                        card.classList.add('active');
+                    } else {
+                        card.classList.remove('active');
+                    }
+                });
+
+                // Kemas kini nombor kaunter (Contoh: 1/4)
+                pageCounter.textContent = `${currentIndex + 1}/${totalSlides}`;
+            }
+
+            // Fungsi navigasi ke depan dan belakang
+            function nextSlide() {
+                if (currentIndex < totalSlides - 1) {
+                    currentIndex++;
+                    updateSlider();
+                }
+            }
+
+            function prevSlide() {
+                if (currentIndex > 0) {
+                    currentIndex--;
+                    updateSlider();
+                }
+            }
+
+            // Gabungkan event listener butang atas dan sisi
+            nextTop.addEventListener('click', nextSlide);
+            nextSide.addEventListener('click', nextSlide);
+            prevTop.addEventListener('click', prevSlide);
+            prevSide.addEventListener('click', prevSlide);
+
+            // Selaraskan posisi permulaan secara automatik & kekalkan responsif sewaktu resize skrin
+            updateSlider();
+            window.addEventListener('resize', updateSlider);
+        });
+    </script>
+</body>
+</html>
